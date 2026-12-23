@@ -1,3 +1,26 @@
 [gd_scene format=3 uid="uid://bt1hi1siis7h8"]
 
-[node name="World" type="Node3D" unique_id=770991326]
+[ext_resource type="Texture2D" uid="uid://dlhskxhaujtbv" path="res://icon.svg" id="1_nnsk1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0juu"]
+albedo_texture = ExtResource("1_nnsk1")
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e5uuo"]
+material = SubResource("StandardMaterial3D_k0juu")
+size = Vector3(15, 1, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7r4gi"]
+size = Vector3(15, 1, 15)
+
+[node name="level" type="Node3D" unique_id=770991326]
+
+[node name="floor" type="StaticBody3D" parent="." unique_id=1189337086]
+transform = Transform3D(1, 0, 0, 0, 0.99999315, -0.0036968885, 0, 0.0036968885, 0.99999315, 0, 0, 270.25665)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=1237788778]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
+mesh = SubResource("BoxMesh_e5uuo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1659133645]
+shape = SubResource("BoxShape3D_7r4gi")
