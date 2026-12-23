@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://bt1hi1siis7h8"]
 
 [ext_resource type="Texture2D" uid="uid://dlhskxhaujtbv" path="res://icon.svg" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://miybvawoluix" path="res://scenes/player.tscn" id="2_rwgxs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_4wyf3"]
+sky_material = SubResource("ProceduralSkyMaterial_rwgxs")
+
+[sub_resource type="Environment" id="Environment_k0juu"]
+background_mode = 2
+sky = SubResource("Sky_4wyf3")
+glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0juu"]
 albedo_texture = ExtResource("1_nnsk1")
@@ -15,6 +28,9 @@ size = Vector3(15, 1, 15)
 
 [node name="level" type="Node3D" unique_id=770991326]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=215456558]
+environment = SubResource("Environment_k0juu")
+
 [node name="floor" type="StaticBody3D" parent="." unique_id=1189337086]
 transform = Transform3D(1, 0, 0, 0, 0.99999315, -0.0036968885, 0, 0.0036968885, 0.99999315, 0, 0, 270.25665)
 
@@ -22,5 +38,12 @@ transform = Transform3D(1, 0, 0, 0, 0.99999315, -0.0036968885, 0, 0.0036968885, 
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
 mesh = SubResource("BoxMesh_e5uuo")
 
+[node name="player" parent="floor/MeshInstance3D" unique_id=452731760 instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.7376609, -0.006439209)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1659133645]
 shape = SubResource("BoxShape3D_7r4gi")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2001060745]
+transform = Transform3D(1, 0, 0, 0, -0.28233874, 0.9593148, 0, -0.9593148, -0.28233874, 0.1561057, 7.91042, 270.154)
+shadow_enabled = true
